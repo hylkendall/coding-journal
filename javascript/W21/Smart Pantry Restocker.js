@@ -85,3 +85,23 @@ function groupByZone(actions) {
   }
   return result;
 }
+
+function clonePantry(pantry) {
+  const clone = [];
+  for (let i = 0; i < pantry.length; i++) {
+    clone.push({ sku: pantry[i].sku, name: pantry[i].name, qty: pantry[i].qty, expires: pantry[i].expires, zone: pantry[i].zone });
+  }
+  return clone;
+}
+
+const Shipment = parseShipment(rawData);
+console.log(Shipment);
+
+const clone = clonePantry(pantry);
+console.log(clone);
+
+const Restock = planRestock(clone, Shipment);
+console.log(Restock);
+
+const group = groupByZone(Restock);
+console.log(group);
