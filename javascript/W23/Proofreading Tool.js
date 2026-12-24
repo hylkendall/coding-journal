@@ -60,20 +60,26 @@ console.log(findRepeatedPhrases(["ba", "ba", "ba", "ba"], 2));
 // 现在 [0, 0, 1, 1, 2, 2]，想要 [0, 1, 2]
 
 
-// function analyzeTexts(tests, phraseLength) {
-    
-// }
+function analyzeTexts(tests, phraseLength) {
+    const result = [];
+    for (const text of tests) {
+        result.push({repeatedPhrases: findRepeatedPhrases (text, phraseLength), palindromeBreaks: findPalindromeBreaks(text) });
+    }
+    return result;
+}
 
 
-// const texts = [
-//   ["racecar", "hello", "level", "hello"],
-//   ["level", "world", "level"],
-// ];
 
-// console.log(analyzeTexts(texts, 1));
-// // [
-// //   { repeatedPhrases: [], palindromeBreaks: [1, 3] },
-// //   { repeatedPhrases: [], palindromeBreaks: [1] },
-// // ]
 
-// console.log(analyzeTexts([], 1)); // []
+const texts = [
+  ["racecar", "hello", "level", "hello"],
+  ["level", "world", "level"],
+];
+
+console.log(analyzeTexts(texts, 1));
+// [
+//   { repeatedPhrases: [1, 3], palindromeBreaks: [1, 3] },
+//   { repeatedPhrases: [0, 2], palindromeBreaks: [1] },
+// ]
+
+console.log(analyzeTexts([], 1)); // []
